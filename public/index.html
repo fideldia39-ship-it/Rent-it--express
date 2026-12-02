@@ -113,6 +113,7 @@ main{padding-block:34px 20px}
 .specs span{display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 4px;white-space:nowrap}
 .specs span + span{border-left:1px solid var(--line)}
 .specs svg{width:16px;height:16px;flex:none}
+.promo1 s{color:#8a8f88;font-weight:500;margin-right:4px}.promo1 b{color:#E8600F;font-size:1.15em}.promo1 span{display:inline-block;margin-left:6px;font-size:12px;font-weight:600;color:#1E6B1E;background:#E6F4E1;padding:2px 8px;border-radius:999px}
 .extras{display:flex;gap:6px;margin:8px 0 2px;flex-wrap:wrap}
 .extras span{font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;display:inline-flex;gap:4px;align-items:center}
 .extras .si{background:#E6F4E1;color:#1E6B1E}
@@ -511,7 +512,7 @@ function abrir(id, desdeHash){
       <dl><dt>Gastos comunes</dt><dd>${d.ggccIncl?"Incluidos en el arriendo":clp(d.ggcc)}</dd>
         <dt>Tipo</dt><dd>${d.tipo} · ${d.dorm?d.dorm+" dormitorio"+(d.dorm>1?"s":""):"Studio"}, ${d.banos} baño${d.banos>1?"s":""}</dd>
         ${d.m2?`<dt>Superficie</dt><dd>${d.m2}</dd>`:""}${d.piso?`<dt>Piso</dt><dd>${d.piso}</dd>`:""}
-        <dt>Amoblado</dt><dd>${d.amoblado}</dd><dt>Estacionamiento</dt><dd>${exTxt(d.est)}</dd><dt>Bodega</dt><dd>${exTxt(d.bod)}</dd>${d.promo?`<dt>Promoción</dt><dd>${d.promo}</dd>`:""}</dl>
+        <dt>Amoblado</dt><dd>${d.amoblado}</dd><dt>Estacionamiento</dt><dd>${exTxt(d.est)}</dd><dt>Bodega</dt><dd>${exTxt(d.bod)}</dd>${d.promo?`<dt>Promoción</dt><dd>${d.promo}</dd>`+(/25%/.test(d.promo)?`<dt>1er mes</dt><dd class="promo1"><s>${clp(d.precio)}</s> <b>${clp(Math.round(d.precio*0.75))}</b> <span>ahorras ${clp(d.precio-Math.round(d.precio*0.75))}</span></dd><dt>Desde el 2° mes</dt><dd>${clp(d.precio)}</dd>`:""):""}</dl>
       <div class="tags">${d.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
       <p class="req-line">Renta líquida requerida: <b>${clp(d.precio*3)}</b> (puede ser con hasta 2 avales)</p>
       ${fit}
