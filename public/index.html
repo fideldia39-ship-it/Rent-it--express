@@ -7,7 +7,7 @@
 <meta property="og:title" content="Rent It Exprés">
 <meta property="og:image" content="https://rentit-express.fideldia39.workers.dev/img/og-pds-713.jpg">
 <meta property="og:description" content="Encuentra tu departamento ideal. Rápido, seguro y sin complicaciones.">
-<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}.mapa{margin:14px 0 4px}.mapa h4{margin:0 0 8px;font-size:15px}.mapa iframe{width:100%;height:210px;border:0;border-radius:14px;display:block;background:#e9eee4}.maplink{display:inline-block;margin-top:6px;font-size:13px;color:#4f7d1c;font-weight:600;text-decoration:none}
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}.mapa{margin:14px 0 4px}.mapa h4{margin:0 0 8px;font-size:15px}.mapa iframe{width:100%;height:210px;border:0;border-radius:14px;display:block;background:#e9eee4}.cerca{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.cerca a{font-size:13px;padding:7px 11px;border-radius:999px;background:#eef4e6;color:#2f4a12;text-decoration:none;font-weight:500}.maplink{display:inline-block;margin-top:6px;font-size:13px;color:#4f7d1c;font-weight:600;text-decoration:none}
 </style>
 <title>Rent It Exprés</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -542,6 +542,7 @@ function abrir(id, desdeHash){
       <div class="mapa"><h4>Ubicación</h4>
         <iframe title="Mapa de ${d.edificio}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
           src="https://www.google.com/maps?q=${encodeURIComponent(d.dir+', '+d.comuna+', Chile')}&z=15&output=embed"></iframe>
+        <div class="cerca">${[["🚇","Metro cercano","estación de metro"],["🛒","Supermercados","supermercado"],["💊","Farmacias","farmacia"],["🌳","Parques","parque"],["🏥","Salud","centro de salud"]].map(([i,t,q])=>`<a href="https://www.google.com/maps/search/${encodeURIComponent(q+' cerca de '+d.dir+', '+d.comuna+', Chile')}" target="_blank" rel="noopener">${i} ${t}</a>`).join("")}</div>
         <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.dir+', '+d.comuna+', Chile')}" target="_blank" rel="noopener">Abrir en Google Maps ↗</a></div>
       <p class="req-line">Renta líquida requerida: <b>${clp(d.precio*3)}</b> (puede ser con hasta 2 avales)</p>
       ${fit}
